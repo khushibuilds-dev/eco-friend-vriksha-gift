@@ -1,0 +1,248 @@
+:root {
+    --forest-green: #1b4332;
+    --leaf-green: #2d6a4f;
+    --emerald: #40916c;
+    --mint-bg: #f1f8f4;
+    --card-tint: #ffffff;
+    --soft-sage: #d8f3dc;
+    --gold-gift: #e09f3e;
+    --text-dark: #1b2621;
+    --text-muted: #52796f;
+
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background-color: var(--mint-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.navbar{
+    background: linear-gradient(90deg, #ffffff 0%, #eaf6ee 100%);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #b7e4c7;
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--forest-green);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.nav-links{
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: var(--forest-green);
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: var(--soft-sage);
+    color: var(--leaf-green);
+}
+
+.credit-badge {
+    background: var(--soft-sage);
+    color: var(--forest-green);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: 1.5px solid var(--emerald);
+}
+
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+#login{
+    color: white;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--leaf-green), var(--forest-green));
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(45, 106, 79, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--emerald);
+  transform: translateY(-2px);
+}
+
+.btn-gift {
+  background: linear-gradient(135deg, #f4a261, var(--gold-gift));
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(224, 159, 62, 0.25);
+}
+
+.btn-gift:hover {
+  background: #c88628;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 2px solid var(--leaf-green);
+  color: var(--forest-green);
+  background: var(--soft-sage);
+}
+
+.btn-outline:hover {
+  background: var(--leaf-green);
+  color: #ffffff;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+  color: #ffffff;
+  padding: 70px 5%;
+  text-align: center;
+  border-bottom-left-radius: 35px;
+  border-bottom-right-radius: 35px;
+  box-shadow: 0 10px 25px rgba(27, 67, 50, 0.2);
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: #d8f3dc;
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  color: var(--forest-green);
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  border-left: 5px solid var(--emerald);
+  padding-left: 12px;
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+
+
+.plant-card {
+  background: var(--card-tint);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid #b7e4c7;
+  box-shadow: 0 6px 15px rgba(27, 67, 50, 0.07);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.plant-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--emerald);
+  box-shadow: 0 12px 22px rgba(45, 106, 79, 0.16);
+}
+
+.plant-card img {
+  width: 100%;
+  height: 215px;
+  object-fit: cover;
+  background: var(--soft-sage);
+}
+
+.plant-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.plant-category {
+  display: inline-block;
+  width: fit-content;
+  background: var(--soft-sage);
+  color: var(--forest-green);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.plant-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--forest-green);
+  margin: 8px 0;
+}
+
+.plant-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--leaf-green);
+  margin-bottom: 14px;
+}
+
+.card-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.card-actions .btn {
+  padding: 9px 10px;
+  font-size: 0.85rem;
+}
+
+footer {
+  background: var(--forest-green);
+  color: #d8f3dc;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 65px;
+  border-top: 4px solid var(--emerald);
+}

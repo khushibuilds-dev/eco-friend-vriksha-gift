@@ -28,3 +28,37 @@ const basePlants = [
 
 const varieties = ["Royal", "Hybrid", "Organic", "Dwarf", "Exotic", "Mini", "Scared", "Variegated", "Lush", "Premium"];
 
+const pots = [
+    {label: "in Ceramic Pot", extraPrice: 120},
+    {label: "in Terracotta", extraPrice: 60},
+    {label: "in Self-Watering Pot", extraPrice: 150},
+    {label: "in Eco Jute Bag", extraPrice: 20}
+];
+
+const ALL_PLANTS = [];
+let idCounter = 1;
+
+// ye for varitey ke liye
+for(let v=0; v<varieties.length; v++){
+
+    //ye plant ke liye
+    for(let p=0; p<basePlants.length; p++){
+
+        //ye pot ke liye ye chalta rhega or or jb ye kthm hoga tb ek naya plant ayega
+        for(let pot=0; pot<pots.length; pot++){
+        
+            const plant = basePlants[p];
+            const potItem = pots[pot];
+
+            ALL_PLANTS.push({
+                id: idCounter++,
+                name: `${varieties[v]} ${plant.name} ${potItem.label}`,
+                category: plant.category,
+                price: plant.basePrice + potItem.extraPrice,
+                image: plant.img,
+                description: `Healthy ${varieties[v].toLowerCase()} ${plant.name} planted ${potItem.label.toLowerCase()}. Idea for gifting or home greenery. `
+            });
+
+        }
+    }
+}
