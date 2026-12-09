@@ -119,10 +119,23 @@ function drawCertificate() {
   ctx.fillText("GEO-TAG", 650, 455);
   ctx.fillText(`#VG-${selectedPlant.id}`, 650, 472);
 
-  // Signature Line (Center Bottom)
+  // Founder Cursive Signature (Center Bottom)
   ctx.fillStyle = "#1b4332";
-  ctx.font = "italic 16px Georgia, serif";
-  ctx.fillText("Authorized by VrikshaGift Team", canvas.width / 2, 475);
+  ctx.font = "italic bold 30px 'Brush Script MT', 'Lucida Handwriting', cursive";
+  ctx.fillText("Khushi Singh", canvas.width / 2, 455);
+
+  // Signature Underline
+  ctx.beginPath();
+  ctx.moveTo(315, 463);
+  ctx.lineTo(485, 463);
+  ctx.strokeStyle = "#1b4332";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Founder Title Below Signature
+  ctx.fillStyle = "#374151";
+  ctx.font = "bold 13px 'Segoe UI', sans-serif";
+  ctx.fillText("Khushi Singh • Founder, VrikshaGift", canvas.width / 2, 482);
 }
 
 // 3. Download PNG & Credit Minus Logic
@@ -163,7 +176,7 @@ function generateAndDownload() {
     plantName: selectedPlant.name,
     theme: document.getElementById("certTheme").value,
     date: new Date().toLocaleDateString("en-IN"),
-    imageData: imageURL // Taaki My Forest mein dobara dekh aur download kar sakein!
+    imageData: imageURL
   });
 
   saveCurrentUser(user);
