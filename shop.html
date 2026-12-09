@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop 1,064+ Plants | VrikshaGift</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      .shop-controls {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 14px;
+        border: 1.5px solid #b7e4c7;
+        margin-top: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .search-box {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #b7e4c7;
+        border-radius: 8px;
+        font-size: 1rem;
+      }
+
+      .search-box:focus {
+        outline: none;
+        border-color: #2d6a4f;
+      }
+
+      .filter-btns {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        border-radius: 20px;
+        border: 1.5px solid #2d6a4f;
+        background: #f1f8f4;
+        color: #1b4332;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: #2d6a4f;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="logo">🌱 VrikshaGift</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop Plants</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+        </li>
+        <li id="navAuthArea">
+          <a href="login.html">Login</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <h1 class="section-title">Explore All 1,064+ Plants & Tree 🌳</h1>
+      <p style="color: #52796f">
+        Buy a plant for your home or click <b>"🎁 Gift Tree"</b> to dedicate a
+        tree & get an instant certificate!
+      </p>
+
+      <div class="shop-controls">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="🔍 Search plants (e.g. Tulsi, Rose, Ceramic Pot, Bonsai)..."
+          onkeyup="filterPlants()"
+        />
+        <div class="filter-btns">
+          <button class="filter-btn active" onclick="setCategory('All', this)">
+            All Plants
+          </button>
+          <button class="filter-btn" onclick="setCategory('Indoor', this)">
+            Indoor
+          </button>
+          <button class="filter-btn" onclick="setCategory('Outdoor', this)">
+            Outdoor
+          </button>
+          <button class="filter-btn" onclick="setCategory('Medicinal', this)">
+            Medicinal
+          </button>
+          <button class="filter-btn" onclick="setCategory('Flowering', this)">
+            Flowering
+          </button>
+          <button
+            class="filter-btn"
+            onclick="setCategory('Air Purifying', this)"
+          >
+            Air Purifying
+          </button>
+        </div>
+      </div>
+
+        <p id="resultCount" style="margin-top: 18px; font-weight: 600; color: #1b4332"></p>
+
+        <div class="plant-grid" id="shopPlantsGrid"></div>
+
+        <div style="text-align: center; margin-top: 35px">
+        <button
+          id="loadMoreBtn"
+          class="btn btn-primary"
+          onclick="loadMorePlants()"
+          style="padding: 12px 28px; font-size: 1rem">
+          ⬇️ Load More Plants
+        </button>
+
+      </div>
+    </div>
+
+    <footer>
+        <p>© 2026 VrikshaGift — Planting Smiles & Green Futures. Built with 💚 for Nature.</p>
+    </footer>
+ 
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/shop.js"></script>
+
+  </body>
+</html>

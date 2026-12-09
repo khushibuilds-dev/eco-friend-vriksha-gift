@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Forest & Profile | VrikshaGift</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .profile-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eaf6ee 100%);
+      border: 2px solid #2d6a4f;
+      border-radius: 18px;
+      padding: 30px;
+      margin-top: 25px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(27, 67, 50, 0.08);
+    }
+    .profile-pic-wrapper {
+      position: relative;
+      width: 110px;
+      height: 110px;
+    }
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #e09f3e;
+      background: #1b4332;
+      color: #ffffff;
+      font-size: 2.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .upload-label {
+      display: inline-block;
+      margin-top: 10px;
+      background: #2d6a4f;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .history-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1.5px solid #b7e4c7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .history-card img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #d8f3dc;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌱 VrikshaGift</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop Plants</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+      <li id="navAuthArea">
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- User Profile Card -->
+    <div class="profile-card">
+      <div id="avatarContainer" class="profile-pic">U</div>
+      <div style="flex: 1;">
+        <h1 id="userNameDisplay" style="color: #1b4332; font-size: 1.8rem;">User Name</h1>
+        <p id="userEmailDisplay" style="color: #52796f; margin: 4px 0 10px;">user@email.com</p>
+        <span id="userCreditsDisplay" class="credit-badge">🌱 Free Certificates Left: 3/3</span>
+        <br />
+        <!-- Hidden File Input + Custom Upload Button -->
+        <label for="photoUploadInput" class="upload-label">📷 Upload / Change Profile Photo</label>
+        <input type="file" id="photoUploadInput" accept="image/*" style="display: none;" onchange="uploadProfilePhoto(event)" />
+      </div>
+    </div>
+
+    <!-- Section 1: My Gifted Trees & Certificates -->
+    <h2 class="section-title" style="margin-top: 40px;">📜 My Gifted Trees & Certificates</h2>
+    <div class="history-grid" id="certificatesList"></div>
+
+    <!-- Section 2: My Home Plant Orders -->
+    <h2 class="section-title" style="margin-top: 45px;">📦 My Home Plant Orders</h2>
+    <div class="history-grid" id="ordersList"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 VrikshaGift — Conceptualized, Designed & Developed with 💚 by Khushi Singh.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = getCurrentUser();
+      if (!user) {
+        alert("Apna Dashboard dekhne ke liye pehle Login karein! 🌱");
+        window.location.href = "login.html";
+        return;
+      }
+
+      // 1. Show User Name, Email, Credits & Photo
+      document.getElementById("userNameDisplay").innerText = user.name;
+      document.getElementById("userEmailDisplay").innerText = user.email;
+      document.getElementById("userCreditsDisplay").innerText = `🌱 Free Certificates Left: ${user.credits}/3`;
+
+      const avatarContainer = document.getElementById("avatarContainer");
+      if (user.profilePic) {
+        avatarContainer.outerHTML = `<img id="avatarContainer" src="${user.profilePic}" class="profile-pic" alt="Profile" />`;
+      } else {
+        avatarContainer.innerText = user.name.charAt(0).toUpperCase();
+      }
+
+      // 2. Render Certificates
+      const certGrid = document.getElementById("certificatesList");
+      const certs = user.certificates || [];
+
+      if (certs.length === 0) {
+        certGrid.innerHTML = `<p style="color: #52796f; grid-column: 1/-1;">Abhi tak aapne koi tree gift nahi kiya hai. <a href="shop.html" style="color: #1b4332; font-weight: bold;">Abhi gift karein →</a></p>`;
+      } else {
+        certs.forEach((cert, index) => {
+          certGrid.innerHTML += `
+            <div class="history-card">
+              <img src="${cert.imageData}" alt="Certificate" />
+              <h4 style="color: #1b4332;">🎁 For: ${cert.recipient}</h4>
+              <p style="font-size: 0.9rem; color: #52796f; margin: 4px 0;">Plant: ${cert.plantName}</p>
+              <p style="font-size: 0.85rem; color: #6b7280; margin-bottom: 12px;">Date: ${cert.date} | ID: ${cert.certId}</p>
+              <a href="${cert.imageData}" download="VrikshaGift_${cert.recipient}.png" class="btn btn-gift" style="width: 100%; font-size: 0.9rem;">⬇️ Download Again</a>
+            </div>
+          `;
+        });
+      }
+
+      // 3. Render Plant Orders
+      const orderGrid = document.getElementById("ordersList");
+      const orders = user.orders || [];
+
+      if (orders.length === 0) {
+        orderGrid.innerHTML = `<p style="color: #52796f; grid-column: 1/-1;">Abhi tak koi plant order nahi kiya gaya hai. <a href="shop.html" style="color: #1b4332; font-weight: bold;">Shop Plants →</a></p>`;
+      } else {
+        orders.forEach(order => {
+          const itemNames = order.items.map(i => `${i.name} (x${i.qty})`).join(", ");
+          orderGrid.innerHTML += `
+            <div class="history-card">
+              <span style="background: #d8f3dc; color: #1b4332; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 700;">ORDER ${order.orderId}</span>
+              <h4 style="color: #1b4332; margin: 10px 0 6px;">Total Paid: ${order.total}</h4>
+              <p style="font-size: 0.9rem; color: #1b2621; margin-bottom: 6px;"><b>Plants:</b> ${itemNames}</p>
+              <p style="font-size: 0.85rem; color: #52796f;"><b>Date:</b> ${order.date}</p>
+              <p style="font-size: 0.85rem; color: #52796f;"><b>Address:</b> ${order.address}</p>
+            </div>
+          `;
+        });
+      }
+    });
+
+    // Profile Photo Upload Function (Saves image in localStorage)
+    function uploadProfilePhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const user = getCurrentUser();
+        user.profilePic = e.target.result; // Base64 image data
+        saveCurrentUser(user);
+        alert("🎉 Profile Photo successfully update ho gayi hai!");
+        location.reload(); // Page refresh karke nayi photo dikhana
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

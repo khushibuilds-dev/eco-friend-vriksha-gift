@@ -89,6 +89,8 @@
     
     <script src="js/data.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/certificate.js"></script>
     <script>
         const grid = document.getElementById("featuredPlantsGrid");
         const featured = [...ALL_PLANTS]
@@ -104,8 +106,9 @@
                     <h3 class="plant-title">${plant.name}</h3>
                     <div class="plant-price">${plant.price}</div>
                     <div class="card-actions">
-                        <button class="btn btn-primary" onclick="alert('please login first! (Next Step)')">Add to Cart</button>
-                        <button class="btn btn-gift" onclick="alert('please login first! (Next Step)')">🎁 Gift Tree</button>
+                        <button class="btn btn-primary" onclick="addToCart(${plant.id})">Add to Cart</button>
+                        <button class="btn btn-gift" onclick="giftThisTree(${plant.id})">🎁 Gift Tree</button>
+
 
                     </div>
                 </div>

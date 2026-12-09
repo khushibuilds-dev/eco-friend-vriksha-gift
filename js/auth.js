@@ -71,14 +71,21 @@ function updateNavbar(){
         cartCountE1.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
     }
 
-
     if(user && navAuthArea) {
+        const avatarImg = user.profilePic 
+          ? `<img src="${user.profilePic}" style="width:30px; height:30px; border-radius:50%; object-fit:cover; border:1.5px solid #2d6a4f;" />`
+          : `<span style="background:#1b4332; color:#fff; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:bold;">${user.name.charAt(0).toUpperCase()}</span>`;
+
         navAuthArea.innerHTML = `
-        <span class="credit-badge">🌱 Credits: ${user.credits}/3</span>
-        <a href="my-forest.html" style="margin-left: 10px;">🌳 My Forest</a>
-        <button onclick="logoutUser()" class="btn btn-outline" style="padding: 5px 12px; margin-left: 10px; font-size: 0.85rem;">Logout</button>
+          <a href="my-forest.html" style="display:inline-flex; align-items:center; gap:6px; background:#eaf6ee; padding:4px 10px; border-radius:20px; border:1px solid #b7e4c7;">
+            ${avatarImg}
+            <span>${user.name.split(" ")[0]}</span>
+          </a>
+          <span class="credit-badge" style="margin-left: 8px;">🌱 ${user.credits}/3</span>
+          <button onclick="logoutUser()" class="btn btn-outline" style="padding: 5px 10px; margin-left: 8px; font-size: 0.8rem;">Logout</button>
         `;
     }
+
 }
 
 document.addEventListener("DOMContentLoaded", updateNavbar);

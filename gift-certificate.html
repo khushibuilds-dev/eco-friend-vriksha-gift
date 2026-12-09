@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift a Tree Certificate | VrikshaGift</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .cert-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 30px;
+      margin-top: 25px;
+      align-items: start;
+    }
+    @media (max-width: 850px) {
+      .cert-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cert-form-box, .cert-preview-box {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 14px;
+      border: 1.5px solid #b7e4c7;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.08);
+    }
+    .cert-form-box input, .cert-form-box select {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 15px;
+      border: 1.5px solid #b7e4c7;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid #2d6a4f;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    /* Limit Reached Modal Popup */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.65);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal-box {
+      background: #ffffff;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      border: 3px solid #e09f3e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌱 VrikshaGift</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop Plants</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+      <li id="navAuthArea">
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Certificate Studio -->
+  <div class="container">
+    <h1 class="section-title">Tree Plantation Certificate Studio 🎁</h1>
+    <p style="color: #52796f;">Fill the details below to see a live preview and download your official PNG Tree Certificate.</p>
+
+    <div class="cert-layout">
+      <!-- Left: Customization Form -->
+      <div class="cert-form-box">
+        <h3 style="color: #1b4332; margin-bottom: 12px;">Certificate Details 🌿</h3>
+
+        <label style="font-weight: 600; color: #1b4332;">Selected Plant / Tree</label>
+        <input type="text" id="certPlantName" readonly style="background: #f1f8f4; font-weight: 600;" />
+
+        <label style="font-weight: 600; color: #1b4332;">Recipient Name (Jiske naam par ped lagana hai)</label>
+        <input type="text" id="recipientName" placeholder="e.g. Ananya Sharma" oninput="drawCertificate()" required />
+
+        <label style="font-weight: 600; color: #1b4332;">Gifted By (Aapka Naam)</label>
+        <input type="text" id="gifterName" placeholder="e.g. Khushi Singh" oninput="drawCertificate()" required />
+
+        <label style="font-weight: 600; color: #1b4332;">Select Occasion Theme</label>
+        <select id="certTheme" onchange="drawCertificate()">
+          <option value="birthday">🎂 Happy Birthday Special</option>
+          <option value="anniversary">💍 Happy Anniversary Gold</option>
+          <option value="thankyou">💚 Green Thank You & Tribute</option>
+        </select>
+
+        <button onclick="generateAndDownload()" class="btn btn-gift" style="width: 100%; font-size: 1.05rem; padding: 12px;">
+          ⬇️ Plant Tree & Download PNG (Uses 1 Credit)
+        </button>
+      </div>
+
+      <!-- Right: Live Canvas Preview -->
+      <div class="cert-preview-box">
+        <h3 style="color: #1b4332; margin-bottom: 12px;">Live Certificate Preview 📜</h3>
+        <canvas id="certCanvas" width="800" height="560"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0/3 Credits Limit Reached Modal -->
+  <div class="modal-overlay" id="limitModal">
+    <div class="modal-box">
+      <h2 style="color: #b45309; margin-bottom: 10px;">⚠️ Free Credits Limit Reached (0/3)</h2>
+      <p style="color: #1f2937; margin-bottom: 18px;">
+        Aapke <b>3 Free Certificates</b> ki limit poori ho chuki hai! Agla ped lagane aur naya certificate pane ke liye <b>₹199</b> pay karein.
+      </p>
+      <button onclick="alert('🚀 Demo Payment Gateway: Unlimited Plan Coming Soon!')" class="btn btn-gift" style="width: 100%; margin-bottom: 10px;">
+        ✨ Unlock Unlimited (₹199 - Demo Upgrade)
+      </button>
+      <button onclick="document.getElementById('limitModal').style.display='none'" class="btn btn-outline" style="width: 100%;">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 VrikshaGift — Planting Smiles & Green Futures. Built with 💚 for Nature.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/certificate.js"></script>
+</body>
+</html>
