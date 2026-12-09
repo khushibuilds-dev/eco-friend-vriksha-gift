@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Shopping Cart | VrikshaGift</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+      margin-top: 25px;
+    }
+    @media (max-width: 768px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cart-item {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1.5px solid #b7e4c7;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .cart-item img {
+      width: 85px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid #2d6a4f;
+      background: #f1f8f4;
+      color: #1b4332;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .checkout-box {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 14px;
+      border: 2px solid #b7e4c7;
+      height: fit-content;
+    }
+    .checkout-box input, .checkout-box textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 12px;
+      border: 1.5px solid #b7e4c7;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌱 VrikshaGift</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop Plants</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+      <li id="navAuthArea">
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Cart Section -->
+  <div class="container">
+    <h1 class="section-title">Your Green Cart 🛒</h1>
+
+    <div class="cart-layout">
+      <!-- Left Side: Added Plants List -->
+      <div id="cartItemsContainer"></div>
+
+      <!-- Right Side: Bill Summary & Delivery Address -->
+      <div class="checkout-box" id="checkoutBox">
+        <h3 style="color: #1b4332; margin-bottom: 12px;">Order Summary 🌿</h3>
+        <p style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span>Total Plants:</span> <strong id="summaryQty">0</strong>
+        </p>
+        <p style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span>Eco Delivery:</span> <strong style="color: #2d6a4f;">FREE</strong>
+        </p>
+        <hr style="border: 0.5px solid #d8f3dc; margin: 12px 0;" />
+        <p style="display: flex; justify-content: space-between; font-size: 1.2rem; color: #1b4332; margin-bottom: 18px;">
+          <span>Total Amount:</span> <strong id="summaryTotal">₹0</strong>
+        </p>
+
+        <form onsubmit="placeOrder(event)">
+          <label style="font-weight: 600; color: #1b4332;">Receiver Name</label>
+          <input type="text" id="deliveryName" placeholder="Full Name" required />
+
+          <label style="font-weight: 600; color: #1b4332;">Phone Number</label>
+          <input type="tel" id="deliveryPhone" placeholder="10-digit Mobile Number" required />
+
+          <label style="font-weight: 600; color: #1b4332;">Delivery Address</label>
+          <textarea id="deliveryAddress" rows="3" placeholder="House No, Street, City, Pincode" required></textarea>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem;">
+            ✅ Place Plant Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 VrikshaGift — Planting Smiles & Green Futures. Built with 💚 for Nature.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("vrikshaCart")) || [];
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutBox = document.getElementById("checkoutBox");
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div style="background: #ffffff; padding: 40px; text-align: center; border-radius: 14px; border: 1.5px solid #b7e4c7;">
+            <h3 style="color: #1b4332;">Aapka Cart abhi khaali hai! 🌱</h3>
+            <p style="color: #52796f; margin: 10px 0 20px;">Apne ghar ke liye sundar paudhe chunein.</p>
+            <a href="shop.html" class="btn btn-primary">🌿 Go to Shop</a>
+          </div>
+        `;
+        checkoutBox.style.display = "none";
+        return;
+      }
+
+      checkoutBox.style.display = "block";
+      container.innerHTML = "";
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      cart.forEach((item, index) => {
+        totalQty += item.qty;
+        totalPrice += item.price * item.qty;
+
+        container.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" />
+            <div style="flex-grow: 1;">
+              <h3 style="color: #1b4332; font-size: 1.05rem;">${item.name}</h3>
+              <p style="color: #2d6a4f; font-weight: 700;">₹${item.price} each</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                <strong>${item.qty}</strong>
+                <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                <button onclick="removeItem(${index})" style="margin-left: 15px; background: none; border: none; color: #dc2626; cursor: pointer; font-weight: 600;">🗑️ Remove</button>
+              </div>
+            </div>
+            <div style="font-weight: 800; font-size: 1.15rem; color: #1b4332;">
+              ₹${item.price * item.qty}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("summaryQty").innerText = totalQty;
+      document.getElementById("summaryTotal").innerText = "₹" + totalPrice;
+    }
+
+    function changeQty(index, change) {
+      let cart = JSON.parse(localStorage.getItem("vrikshaCart")) || [];
+      cart[index].qty += change;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1); // Agar qty 0 ho jaye toh item hata do
+      }
+      localStorage.setItem("vrikshaCart", JSON.stringify(cart));
+      updateNavbar();
+      renderCart();
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("vrikshaCart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("vrikshaCart", JSON.stringify(cart));
+      updateNavbar();
+      renderCart();
+    }
+
+    function placeOrder(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user) {
+        alert("Order place karne ke liye pehle Login karein!");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const cart = JSON.parse(localStorage.getItem("vrikshaCart")) || [];
+      const newOrder = {
+        orderId: "VG-" + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toLocaleDateString("en-IN"),
+        items: cart,
+        total: document.getElementById("summaryTotal").innerText,
+        address: document.getElementById("deliveryAddress").value
+      };
+
+      // User ke orders list mein save karna
+      if (!user.orders) user.orders = [];
+      user.orders.push(newOrder);
+      saveCurrentUser(user);
+
+      // Cart khaali karna
+      localStorage.removeItem("vrikshaCart");
+      updateNavbar();
+
+      alert(`🎉 Order Placed Successfully! (Order ID: ${newOrder.orderId})\nAap apne orders 'My Forest' page par dekh sakte hain.`);
+      window.location.href = "my-forest.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCart);
+  </script>
+</body>
+</html>
